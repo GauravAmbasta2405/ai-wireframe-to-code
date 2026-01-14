@@ -1,26 +1,127 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- LIGHT THEME (Professional SaaS look) ---------- */
+
+:root {
+  --radius: 0.625rem;
+
+  /* Backgrounds */
+  --background: #f4f6fb; /* soft slate */
+  --card: #ffffff;
+  --popover: #ffffff;
+
+  /* Text */
+  --foreground: #0f172a; /* deep navy */
+  --card-foreground: #0f172a;
+  --popover-foreground: #0f172a;
+
+  /* Primary Brand */
+  --primary: #635bff; /* premium purple-blue */
+  --primary-foreground: #ffffff;
+
+  /* Secondary */
+  --secondary: #eef2ff;
+  --secondary-foreground: #1e293b;
+
+  /* Muted */
+  --muted: #e5e7eb;
+  --muted-foreground: #6b7280;
+
+  /* Accent */
+  --accent: #eef2ff;
+  --accent-foreground: #1e293b;
+
+  /* Danger */
+  --destructive: #ef4444;
+
+  /* Borders */
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #6366f1;
+
+  /* Sidebar */
+  --sidebar: #0f172a;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #635bff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1e293b;
+  --sidebar-ring: #6366f1;
+}
+
+/* ---------- DARK THEME ---------- */
+.dark {
+  --background: #020617;
+  --foreground: #e5e7eb;
+
+  --card: #020617;
+  --card-foreground: #e5e7eb;
+
+  --popover: #020617;
+  --popover-foreground: #e5e7eb;
+
+  --primary: #635bff;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1e293b;
+  --secondary-foreground: #e5e7eb;
+
+  --muted: #1e293b;
+  --muted-foreground: #9ca3af;
+
+  --accent: #1e293b;
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444;
+
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: #6366f1;
+
+  --sidebar: #020617;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #635bff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1e293b;
+  --sidebar-ring: #6366f1;
+}
+
+/* ---------- BASE ---------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
 }

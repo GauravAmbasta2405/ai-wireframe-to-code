@@ -1,36 +1,151 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wireframe2Code
 
-## Getting Started
+A web application that converts UI wireframes into React code using AI vision models. Built to help frontend developers quickly prototype and iterate on designs.
 
-First, run the development server:
+## Overview
+
+This tool analyzes wireframe images and generates React components with Tailwind CSS styling. It serves as a starting point for frontend development, reducing the time spent on initial component setup and allowing developers to focus on refinement and functionality.
+
+## Core Features
+
+- Upload wireframe images and generate React components
+- Multiple AI model options (Gemini, Llama, Qwen) via OpenRouter
+- Live code preview and editing with Sandpack
+- Project history and management
+- User authentication and credit-based usage system
+- Secure file storage for wireframe images
+
+## Tech Stack
+
+**Frontend**
+
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- Radix UI components
+
+**Backend**
+
+- Next.js API Routes
+- Drizzle ORM
+- Neon PostgreSQL
+- Supabase (Auth & Storage)
+
+**External Services**
+
+- OpenRouter API for AI models
+- Supabase for authentication and file storage
+
+## Setup Instructions
+
+### Prerequisites
+
+- Node.js 18 or higher
+- PostgreSQL database (Neon)
+- Supabase project
+- OpenRouter API key
+
+### Installation
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/yourusername/wireframe2code.git
+cd wireframe2code
+```
+
+2. Install dependencies
+
+```bash
+npm install
+```
+
+3. Configure environment variables
+
+Create `.env.local` file:
+
+```env
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# OpenRouter
+OPENROUTER_AI_API_KEY=your_openrouter_api_key
+
+# Database
+DATABASE_URL=your_neon_database_url
+```
+
+4. Set up Supabase Storage
+
+Create a public bucket named `FrameCraftAI` in your Supabase project for storing wireframe images.
+
+5. Initialize database
+
+```bash
+npm run db:push
+```
+
+6. Run development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Access the application at `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. User uploads a wireframe image
+2. Selects an AI model and provides a description
+3. System sends the image and prompt to OpenRouter API
+4. Generated code is displayed in an interactive editor
+5. User can preview, edit, and save the result
 
-## Learn More
+## Credit System
 
-To learn more about Next.js, take a look at the following resources:
+- New users receive 3 credits
+- Each code generation consumes 1 credit
+- Credits are verified before processing requests
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/api/user` - User management and credit tracking
+- `/api/wireframe-to-code` - CRUD operations for projects
+- `/api/ai-model` - AI code generation endpoint
 
-## Deploy on Vercel
+## Database Schema
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**users**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- User profiles and credit balances
+
+**wireframeToCode**
+
+- Wireframe metadata and generated code
+
+## Planned Enhancements
+
+- Payment integration for credit purchases
+- Code export functionality
+- Additional AI model options
+- Performance optimizations
+
+## Live Demo
+
+_Link will be added after deployment_
+
+## 📸 Screenshots
+
+![Dashboard Preview 1](public/image1.png)
+![Dashboard Preview 2](public/image2.png)
+
+---
+
+---
+
+## 👨‍💻 Author
+
+**Gaurav Ambasta**
+
+**Note:** Generated code serves as a starting point and typically requires refinement for production use. The tool is designed to accelerate initial development, not replace thorough frontend engineering.
