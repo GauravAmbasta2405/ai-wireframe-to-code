@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useAuthContext } from "@/app/provider";
 import {
   Popover,
@@ -14,12 +14,15 @@ import { supabase } from "@/lib/supasbase";
 function ProfileAvatar() {
   const { user } = useAuthContext();
   const router = useRouter();
+  const [imgError, setImgError] = useState(false);
 
-  // handle all providers
+  // Support all providers
   const avatar =
     user?.user_metadata?.avatar_url || user?.user_metadata?.picture || null;
 
-  const userInitial = user?.email?.charAt(0).toUpperCase() || "U";
+  const displayName = user?.user_metadata?.full_name || user?.email || "User";
+
+  const userInitial = displayName.charAt(0).toUpperCase();
 
   const onButtonPress = async () => {
     await supabase.auth.signOut();
@@ -30,11 +33,12 @@ function ProfileAvatar() {
     <Popover>
       <PopoverTrigger asChild>
         <div className="w-9 h-9 rounded-full overflow-hidden border cursor-pointer bg-gray-200">
-          {avatar ? (
+          {avatar && !imgError ? (
             <img
               src={avatar}
               alt="profile"
               className="w-full h-full object-cover"
+              onError={() => setImgError(true)} // fallback if image breaks
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-sm font-semibold text-gray-700">
